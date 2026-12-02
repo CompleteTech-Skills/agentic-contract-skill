@@ -1,13 +1,31 @@
-**CompleteTech LLC Skills** · [Start here](ONBOARDING.md) · [Agent instructions](SKILL.md) · [Skill library](https://github.com/CompleteTech-LLC/agentic-services-orchestrator-skill/blob/main/references/skill-family.md) · [Contributing](CONTRIBUTING.md)
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="agentic-contract-skill by CompleteTech LLC" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+<!-- showcase:nav:start -->
+**CompleteTech LLC Skills** · [Start here](ONBOARDING.md) · [Agent instructions](SKILL.md) · [Skill library](https://github.com/CompleteTech-Skills/agentic-services-orchestrator-skill/blob/main/references/skill-family.md) · [Contributing](CONTRIBUTING.md)
+<!-- showcase:nav:end -->
+
+<div align="center">
 
 # Agentic Contract Skill
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <img src="assets/logo.png" alt="CompleteTech LLC logo" width="260">
-  </picture>
-</p>
+<!-- showcase:badges:start -->
+![Language Python](https://img.shields.io/badge/language-Python-1E3A8A)
+![Agent skill](https://img.shields.io/badge/agent%20skill-Claude%20%7C%20Codex-005ADD)
+![License MIT](https://img.shields.io/badge/license-MIT-64748B)
+<!-- showcase:badges:end -->
+
+<!-- showcase:tagline:start -->
+<!-- showcase:tagline:generated sha256=e39548cceed3bc54968f827d4228f8a125782d5b3d0bb17b1694c55c09056b28 -->
+**Generate branded CompleteTech LLC services agreement PDFs with cover, letterhead, watermark and addressed envelope from approved terms.**
+<!-- showcase:tagline:end -->
+
+</div>
+
+---
 
 A configurable, branded PDF skill for CompleteTech LLC Agentic Development Services Agreements.
 
@@ -87,7 +105,7 @@ The contract generator creates:
 
 ## Example
 
-![Agreement package preview](assets/examples/example.png)
+[Agreement package preview](assets/examples/example.png)
 
 Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx) · [Envelope PDF](assets/examples/example-envelope.pdf).
 
@@ -109,7 +127,17 @@ Example package (realistic demonstration data):
 - Delivery inputs: approved service summary, evaluation plan, monitoring plan, excluded uses, fee, and payment terms.
 - Packaging handoff: use `agentic-envelope-skill` for final recipient metadata, attachment manifest, and delivery-readiness review.
 
-## Overrides
+## Brand Notes
+
+Use a direct, bounded, implementation-focused tone. Do not treat the demo contract as legal advice, and do not invent commercial authority, client acceptance, billing approval, signatures, security signoff, or mailing readiness.
+
+## Network Boundary
+
+This skill is local-only. It does not include outbound network helpers, callbacks, or any helper that posts contract run metadata to an external service.
+
+## Notes
+
+### Overrides
 
 Pass multiple INI files; later files override earlier files:
 
@@ -126,15 +154,11 @@ Skip the envelope for one run:
 python generate_contract.py --config config.ini --out output/no_envelope_contract.pdf --no-envelope
 ```
 
-## Branding Assets
+### Branding Assets
 
 - `assets/logo.png` - CompleteTech LLC primary logo, used on contract cover and letterhead.
 
-## Brand Notes
-
-Use a direct, bounded, implementation-focused tone. Do not treat the demo contract as legal advice, and do not invent commercial authority, client acceptance, billing approval, signatures, security signoff, or mailing readiness.
-
-## Toggles
+### Toggles
 
 In `[branding]`:
 
@@ -148,14 +172,28 @@ footer_enabled = yes
 envelope_enabled = yes
 ```
 
-## Legal Note
+### Legal Note
 
 The contract template is a demonstration template, not legal advice. Replace it with counsel-reviewed terms before any real engagement.
-
-## Network Boundary
-
-This skill is local-only. It does not include outbound network helpers, callbacks, or any helper that posts contract run metadata to an external service.
 
 ## License
 
 Code, templates, and documentation are licensed under the MIT License. CompleteTech LLC names, logos, seals, and brand assets are reserved and are not licensed for reuse except to identify this project. See `LICENSE` and `BRAND_ASSETS.md`.
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->
