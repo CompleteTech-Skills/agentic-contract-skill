@@ -105,7 +105,7 @@ The contract generator creates:
 
 ## Example
 
-[Agreement package preview](assets/examples/example.png)
+![Agreement package preview](assets/examples/example.png)
 
 Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx) · [Envelope PDF](assets/examples/example-envelope.pdf).
 
