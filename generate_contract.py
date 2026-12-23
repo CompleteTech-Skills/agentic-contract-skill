@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import configparser
 import html
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -92,13 +93,34 @@ def read_config(paths: Sequence[str | Path]) -> configparser.ConfigParser:
     return config
 
 
+def case_insensitive_volume(directory: Path) -> bool:
+    """Probe an existing name on the destination volume without writing a test file."""
+    for ancestor in (directory, *directory.parents):
+        if not ancestor.exists():
+            continue
+        if ancestor.is_mount():
+            break
+        # Flip only ASCII to avoid multi-character Unicode case conversions.
+        alternate = re.sub("[a-zA-Z]", lambda match: match.group().swapcase(), ancestor.name, count=1)
+        if alternate == ancestor.name:
+            continue
+        try:
+            return os.path.samestat(ancestor.lstat(), ancestor.with_name(alternate).lstat())
+        except FileNotFoundError:
+            return False
+    # No cased ancestor on this volume. Do not risk replacing another output.
+    return True
+
+
 def paths_alias(first: Path, second: Path) -> bool:
-    if first.resolve() == second.resolve():
+    left, right = first.resolve(), second.resolve()
+    if left == right:
         return True
     try:
         return first.samefile(second)
     except FileNotFoundError:
-        return False
+        # POSIX paths compare case-sensitively even on a case-insensitive volume.
+        return str(left).casefold() == str(right).casefold() and case_insensitive_volume(left.parent)
 
 
 def validate_output_paths(outputs: Dict[str, Path], inputs: Sequence[Path]) -> None:

@@ -5,10 +5,12 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 GENERATOR = Path(__file__).resolve().parents[1] / "generate_contract.py"
@@ -133,6 +135,33 @@ class GeneratorPathTests(unittest.TestCase):
         paths = self.fixture("normalized")
         paths["markdown"] = paths["pdf"].parent / "subdirectory" / ".." / paths["pdf"].name
         self.assert_rejected(paths)
+
+    def test_new_case_only_outputs_follow_the_destination_filesystem(self) -> None:
+        paths = self.fixture("case-only")
+        paths["envelope"] = paths["pdf"].with_name("CONTRACT.PDF")
+        if paths["config"].with_name("INPUT.INI").exists():
+            self.assert_rejected(paths)
+        else:
+            self.assert_generated(paths)
+            self.assertFalse(paths["pdf"].samefile(paths["envelope"]))
+
+    def test_rejects_new_case_aliases_on_a_case_insensitive_volume(self) -> None:
+        paths = self.fixture("case-insensitive")
+        before = self.snapshot(paths["root"])
+        root = paths["root"].resolve()
+        original_lstat = Path.lstat
+
+        def insensitive_lstat(path: Path) -> os.stat_result:
+            if str(path).casefold() == str(root).casefold():
+                return original_lstat(root)
+            return original_lstat(path)
+
+        args = [str(GENERATOR), "--config", str(paths["config"]), "--template", str(paths["template"]),
+                "--out", str(paths["pdf"]), "--envelope-out", str(root / "GENERATED" / "CONTRACT.PDF")]
+        with patch.object(Path, "lstat", insensitive_lstat), patch.object(sys, "argv", args):
+            with self.assertRaisesRegex(ValueError, "Envelope PDF output aliases Contract PDF output"):
+                runpy.run_path(str(GENERATOR), run_name="__main__")
+        self.assertEqual(self.snapshot(paths["root"]), before)
 
     def check_link_aliases(self, symbolic: bool) -> None:
         for output, source in (("markdown", "pdf"), ("pdf", "config"), ("markdown", "template"), ("envelope", "override")):
