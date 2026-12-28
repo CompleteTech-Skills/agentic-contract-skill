@@ -1,0 +1,151 @@
+{
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Generate branded CompleteTech LLC services agreement PDFs with cover, letterhead, watermark and addressed envelope from approved terms.",
+   "icon_sha256": "c72b9196d79aee7518bc756747fb9a5096f585be428e389089c1253a8cf08b71",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": "bfa543754cdf2590fc01afe81c401270f2fa76afd9331b5237176d18ea7b3104",
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-contract-skill",
+   "topics": [
+    "agent-skills",
+    "agentic-ai",
+    "agentic-development",
+    "agentic-workflows",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "contract",
+    "pdf-generator",
+    "reportlab"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "903f98186fea3f291704a0f086cc0af1dc58a4333d039e1fd97229e5c80e1c7a"
+   },
+   "assets/examples/example.png": {
+    "sha256": "b4f9a2dbcb3653cc7e77e9e7cdc7fd6c387db3579db43aecf5c96545225d6e99"
+   },
+   "docs/images/banner.png": {
+    "sha256": "018a73b576ab26b6b37237192e6d04a97cf469c208fc565f810027ac320c188b"
+   },
+   "docs/images/card.svg": {
+    "sha256": "9cbc8ba031ee04baa9ce73e76e825c013f98586bfd047123a04faadac24df91f"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "bd718b6b1f1da5cee8cbfaf91e09d7dbbd19ad6ab8625d34d41d3fe41602f510",
+ "inputs": {
+  "description": "Generate branded CompleteTech LLC services agreement PDFs with cover, letterhead, watermark and addressed envelope from approved terms.",
+  "icon_sha256": "c72b9196d79aee7518bc756747fb9a5096f585be428e389089c1253a8cf08b71",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": "bfa543754cdf2590fc01afe81c401270f2fa76afd9331b5237176d18ea7b3104",
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-contract-skill",
+  "topics": [
+   "agent-skills",
+   "agentic-ai",
+   "agentic-development",
+   "agentic-workflows",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "contract",
+   "pdf-generator",
+   "reportlab"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 127561,
+   "chips": [
+    {
+     "box": [
+      520,
+      240.8,
+      170.0,
+      38
+     ],
+     "kind": "attr",
+     "source": "topics",
+     "text": "Claude · Codex"
+    },
+    {
+     "box": [
+      702.0,
+      240.8,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      810.1,
+      240.8,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "bd718b6b1f1da5cee8cbfaf91e09d7dbbd19ad6ab8625d34d41d3fe41602f510",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1236029220,
+   "scale": 2,
+   "sha256": "018a73b576ab26b6b37237192e6d04a97cf469c208fc565f810027ac320c188b"
+  },
+  "card.svg": {
+   "bytes": 26043,
+   "fingerprint": "bd718b6b1f1da5cee8cbfaf91e09d7dbbd19ad6ab8625d34d41d3fe41602f510",
+   "repository_id": 1236029220,
+   "sha256": "9cbc8ba031ee04baa9ce73e76e825c013f98586bfd047123a04faadac24df91f"
+  }
+ },
+ "provenance": {
+  "fingerprint": "bd718b6b1f1da5cee8cbfaf91e09d7dbbd19ad6ab8625d34d41d3fe41602f510",
+  "first_run_at": "2026-12-28T22:56:33Z",
+  "last_changed_at": "2026-12-28T22:56:33Z",
+  "last_run_at": "2026-12-28T22:56:33Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.png",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-contract-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
