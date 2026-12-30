@@ -17,7 +17,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
-from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
 from reportlab.lib.pagesizes import LETTER
@@ -174,7 +174,8 @@ def render_markdown(template_path: Path, context: Dict[str, Dict[str, str]]) -> 
     env = Environment(
         loader=FileSystemLoader(str(template_path.parent)),
         undefined=StrictUndefined,
-        autoescape=False,
+        # The template is Markdown (.md.j2), so its text stays as written; HTML and XML templates are escaped.
+        autoescape=select_autoescape(("html", "xml", "html.j2", "xml.j2")),
         trim_blocks=True,
         lstrip_blocks=True,
     )
