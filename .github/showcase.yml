@@ -1,2 +1,4 @@
 for: CompleteTech-Skills/agentic-contract-skill
 subtitle: Branded services agreement PDFs from approved terms
+chips:
+  attrs: ["Python 3", "Runs locally", "CLI"]
