@@ -101,17 +101,20 @@ class SkillResourcesTests(unittest.TestCase):
         self.assertRegex(version, SEMVER_RE)
 
         metadata = data.get("metadata")
-        self.assertIsInstance(metadata, dict)
+        if not isinstance(metadata, dict):
+            self.fail("SKILL.md metadata must be a mapping")
         self.assertEqual(metadata.get("author"), "CompleteTech LLC")
 
         tags = metadata.get("tags")
-        self.assertIsInstance(tags, list)
+        if not isinstance(tags, list):
+            self.fail("SKILL.md metadata tags must be a list")
         self.assertTrue(1 <= len(tags) <= 5, f"expected 1-5 tags, got {len(tags)}")
         self.assertTrue(all(isinstance(t, str) and t.strip() for t in tags))
         self.assertEqual(len(set(tags)), len(tags), "tags should be unique")
 
         openclaw = metadata.get("openclaw")
-        self.assertIsInstance(openclaw, dict)
+        if not isinstance(openclaw, dict):
+            self.fail("SKILL.md OpenClaw metadata must be a mapping")
         self.assertEqual(openclaw.get("skillKey"), data.get("name"))
         self.assertTrue(str(openclaw.get("homepage", "")).startswith("https://github.com/CompleteTech-LLC/"))
 
