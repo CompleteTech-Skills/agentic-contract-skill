@@ -360,7 +360,8 @@ class PageBrandingTests(unittest.TestCase):
                     self.assertEqual(args_by_helper["watermark"][0][3], branding["watermark_text"])
                 if "footer" in expected and "footer_text" in branding:
                     footer_context = args_by_helper["footer"][0][2]
-                    self.assertIsInstance(footer_context, dict)
+                    if not isinstance(footer_context, dict):
+                        self.fail("footer context is not a dict")
                     self.assertEqual(footer_context["branding"]["footer_text"], branding["footer_text"])
 
     def test_watermark_and_footer_render_configured_text(self) -> None:
