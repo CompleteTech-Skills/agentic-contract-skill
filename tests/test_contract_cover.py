@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 import unittest
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from reportlab.lib.pagesizes import LETTER
 from reportlab.lib.units import inch
@@ -53,13 +53,19 @@ def summary_pairs(flowables: list[Any]) -> list[tuple[str, str]]:
     tables = [item for item in flowables if isinstance(item, Table)]
     assert len(tables) == 1, f"Expected 1 summary table on cover, found {len(tables)}"
     table = tables[0]
-    assert len(table._cellvalues) == 1
+    cells = table_cells(table)
+    assert len(cells) == 1
     pairs: list[tuple[str, str]] = []
-    for cell in table._cellvalues[0]:
+    for cell in cells[0]:
         paragraphs = [item for item in cell if isinstance(item, Paragraph)]
         assert len(paragraphs) == 2, f"Expected label/value pair, found {len(paragraphs)} paragraphs"
         pairs.append((paragraphs[0].getPlainText(), paragraphs[1].getPlainText()))
     return pairs
+
+
+def table_cells(table: Table) -> list[list[Any]]:
+    """Read ReportLab's table data without relying on an undeclared attribute."""
+    return cast(list[list[Any]], getattr(table, "_cellvalues"))
 
 
 def paragraphs_by_style(flowables: list[Any], style_name: str) -> list[Paragraph]:
@@ -142,7 +148,7 @@ class ContractCoverTests(unittest.TestCase):
         )
 
         summary_table = next(item for item in flowables if isinstance(item, Table))
-        project_value_para = summary_table._cellvalues[0][2][1]
+        project_value_para = table_cells(summary_table)[0][2][1]
         self.assertIn("R&amp;D", project_value_para.text)
         self.assertIn("&lt;Phase 1&gt;", project_value_para.text)
 
