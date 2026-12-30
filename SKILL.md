@@ -85,7 +85,7 @@ The table below distinguishes the **generator** (used to produce contract drafts
 |---|---|---|
 | [generate_contract.py](generate_contract.py) | Generator script | Primary CLI that builds the agreement PDF, filled Markdown, and optional #10 envelope. |
 | [scripts/validate_package.py](scripts/validate_package.py) | Checkout validation | Read-only package contract check for required files, manifest, links, and PNG structure. |
-| [scripts/validate_quality.py](scripts/validate_quality.py) | Checkout validation | Full checkout quality gate (compile, Ruff, YAML/JSON/INI parse, smoke test, bundle check). |
+| `scripts/validate_quality.py` | Checkout validation | Full checkout quality gate (compile, Ruff, YAML/JSON/INI parse, smoke test, bundle check). |
 | [references/agentic_development_agreement.md](references/agentic_development_agreement.md) | Template | Packaged agreement template with Jinja2 placeholders. |
 | [config.ini](config.ini) | Configuration | Default provider, client, agreement, agentic-development, branding, and envelope settings. |
 | [client_config.example.ini](client_config.example.ini) | Configuration example | Client-specific override example. |

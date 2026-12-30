@@ -137,7 +137,6 @@ class SkillResourcesTests(unittest.TestCase):
         expected_links = {
             "generate_contract.py",
             "scripts/validate_package.py",
-            "scripts/validate_quality.py",
             "references/agentic_development_agreement.md",
             "config.ini",
             "client_config.example.ini",
