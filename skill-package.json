@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "family": "completetech-skills",
-  "repository": "CompleteTech-LLC/agentic-contract-skill",
+  "repository": "CompleteTech-Skills/agentic-contract-skill",
   "skill_name": "agentic-contract-skill",
   "kind": "config-generator",
   "entrypoints": ["generate_contract.py"],

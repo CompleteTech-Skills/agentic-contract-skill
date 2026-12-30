@@ -10,6 +10,8 @@ from urllib.parse import unquote
 
 import yaml
 
+from scripts import validate_quality
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILL_PATH = REPO_ROOT / "SKILL.md"
 FRONTMATTER_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", re.DOTALL)
@@ -116,7 +118,7 @@ class SkillResourcesTests(unittest.TestCase):
         if not isinstance(openclaw, dict):
             self.fail("SKILL.md OpenClaw metadata must be a mapping")
         self.assertEqual(openclaw.get("skillKey"), data.get("name"))
-        self.assertTrue(str(openclaw.get("homepage", "")).startswith("https://github.com/CompleteTech-LLC/"))
+        self.assertTrue(validate_quality.valid_skill_homepage(openclaw.get("homepage"), data.get("name")))
 
         bins = (openclaw.get("requires") or {}).get("bins") or []
         self.assertIn("python3", bins)
