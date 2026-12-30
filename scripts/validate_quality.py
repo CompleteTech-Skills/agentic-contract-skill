@@ -31,6 +31,7 @@ TEXT_SUFFIXES = {
     ".md", ".mmd", ".ps1", ".py", ".sh", ".svg", ".toml", ".txt", ".yaml", ".yml",
 }
 SPECIAL_TEXT_FILES = {"LICENSE", "README", "SKILL.md", "QUALITY.md", "CLAW_HUB_PUBLISHING.md", ".clawhubignore"}
+# Keep local environments, credentials, and machine-specific config out of bundles.
 DEFAULT_CLAWHUBIGNORE_PATTERNS = [
     "*.png", "*.jpg", "*.jpeg", "*.gif", "*.ico", "*.pdf", "*.docx", "*.ipynb", "*.ttf", "*.otf", "*.woff", "*.woff2",
     "preview/", "output/", "__pycache__/", "*.py[cod]", "*$py.class", ".mypy_cache/", ".pytest_cache/", ".ruff_cache/",
@@ -256,9 +257,23 @@ def validate_clawhub_bundle() -> None:
         assert_dependency(openclaw, "pyyaml")
 
     patterns = ignore_patterns()
-    for required_pattern in ["*.png", "*.pdf", "*.docx", "*.ttf", "preview/", "output/", ".env", "*.tmp"]:
+    required_patterns = [
+        "*.png",
+        "*.pdf",
+        "*.docx",
+        "*.ttf",
+        "preview/",
+        "output/",
+        ".env",
+        ".env.*",
+        "secrets.json",
+        "*_secret.ini",
+        "*_local.ini",
+        "*.tmp",
+    ]
+    for required_pattern in required_patterns:
         if required_pattern not in patterns:
-            raise RuntimeError(f".clawhubignore missing required pattern: {required_pattern}")
+            raise RuntimeError(f".clawhubignore missing required exclusion: {required_pattern}")
     candidate_files = publish_candidate_files(patterns)
     for path in candidate_files:
         rel = path.relative_to(ROOT).as_posix()
@@ -277,7 +292,11 @@ def validate_clawhub_bundle() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--skip-mermaid", action="store_true", help="Skip Mermaid render validation when local tooling is unavailable.")
+    parser.add_argument(
+        "--skip-mermaid",
+        action="store_true",
+        help="Skip Mermaid render validation when local tooling is unavailable.",
+    )
     args = parser.parse_args()
 
     compile_python()
