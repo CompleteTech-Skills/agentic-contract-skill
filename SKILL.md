@@ -13,7 +13,7 @@ metadata:
     - templates
   openclaw:
     skillKey: agentic-contract-skill
-    homepage: https://github.com/CompleteTech-LLC/agentic-contract-skill
+    homepage: https://github.com/CompleteTech-Skills/agentic-contract-skill
     requires:
       bins:
         - python3
