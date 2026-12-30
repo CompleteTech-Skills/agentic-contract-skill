@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
+from typing import Any, Iterable, cast
 from unittest import mock
 
 from reportlab.pdfgen import canvas as rl_canvas
@@ -42,13 +42,19 @@ class RecordingCanvas(rl_canvas.Canvas):
         value = str(text)
         if not value:
             return
-        a, b, c, d, e, f = self._currentMatrix
+        # ReportLab exposes its current transform as a runtime attribute, but
+        # its published stubs do not include it.
+        current_matrix = cast(Any, self)._currentMatrix
+        a, b, c, d, e, f = current_matrix
         page_x = a * x + c * y + e
         page_y = b * x + d * y + f
         self._records.append(DrawnText(page=self.getPageNumber(), x=page_x, y=page_y, text=value))
 
     def beginText(self, x=0, y=0, direction=None):
         text_obj = super().beginText(x, y, direction=direction)
+        # PDFTextObject's cursor and _textOut hook are runtime details missing
+        # from ReportLab's stubs. Keep that access local to the recording hook.
+        text_obj_runtime = cast(Any, text_obj)
         record = self._record
         in_hook = False
 
@@ -60,14 +66,14 @@ class RecordingCanvas(rl_canvas.Canvas):
                 in_hook = True
                 try:
                     if args:
-                        record(args[0], text_obj._x, text_obj._y)
+                        record(args[0], text_obj_runtime._x, text_obj_runtime._y)
                     return orig(*args, **kwargs)
                 finally:
                     in_hook = False
 
             return wrapped
 
-        text_obj._textOut = wrap_method(text_obj._textOut)
+        text_obj_runtime._textOut = wrap_method(text_obj_runtime._textOut)
         text_obj.textOut = wrap_method(text_obj.textOut)
         text_obj.textLine = wrap_method(text_obj.textLine)
         return text_obj
