@@ -13,7 +13,7 @@ This Agentic Development Services Agreement (the **"Agreement"**) is entered int
 
 | Party | Notice Details |
 |---|---|
-| Provider | CompleteTech LLC; 30 N Gould St, Ste R, Sheridan, WY 82801, USA; Timothy.Gregg@complete.tech; 1-844-TECH-WIN |
+| Provider | CompleteTech LLC; 30 N Gould St, Ste R, Sheridan, WY 82801, USA; contact@example.com; 1-844-TECH-WIN |
 | Client | Northwind Trading Co.; 240 Harbor Point Blvd, Suite 700, Seattle, WA 98121, USA; legal@northwindtrading.example; +1 (206) 555-0142 |
 
 ## 2. Engagement Summary

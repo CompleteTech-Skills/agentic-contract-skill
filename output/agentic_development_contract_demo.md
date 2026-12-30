@@ -13,7 +13,7 @@ This Agentic Development Services Agreement (the **"Agreement"**) is entered int
 
 | Party | Notice Details |
 |---|---|
-| Provider | CompleteTech LLC; TBD, TBD, TBD TBD, USA; Timothy.Gregg@complete.tech; 1-844-TECH-WIN |
+| Provider | CompleteTech LLC; TBD, TBD, TBD TBD, USA; contact@example.com; 1-844-TECH-WIN |
 | Client | Demo Client, Inc.; 456 Implementation Road, Floor 8, Brooklyn, NY 11201, USA; legal@democlient.test; +1 (718) 555-0199 |
 
 ## 2. Engagement Summary
