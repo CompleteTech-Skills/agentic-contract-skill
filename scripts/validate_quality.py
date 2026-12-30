@@ -15,6 +15,7 @@ import sys
 import tempfile
 from pathlib import Path
 from typing import Any, cast
+from urllib.parse import urlsplit
 
 try:
     import yaml
@@ -225,6 +226,30 @@ def package_name(spec: str) -> str:
     return re.split(r"[<>=!~]", spec, 1)[0].strip().lower()
 
 
+def valid_skill_homepage(homepage: object, name: object) -> bool:
+    """Accept the current or redirecting legacy GitHub URL for this skill."""
+    if not isinstance(homepage, str) or not isinstance(name, str):
+        return False
+    try:
+        parsed = urlsplit(homepage)
+    except ValueError:
+        return False
+    if (
+        parsed.scheme != "https"
+        or parsed.netloc != "github.com"
+        or parsed.query
+        or parsed.fragment
+    ):
+        return False
+    names = (name,) if name.endswith("-skill") else (name, name + "-skill")
+    allowed = {
+        f"/{owner}/{repo}"
+        for owner in ("CompleteTech-Skills", "CompleteTech-LLC")
+        for repo in names
+    }
+    return parsed.path in allowed
+
+
 def validate_clawhub_bundle() -> None:
     data = frontmatter()
     name = data.get("name")
@@ -241,8 +266,8 @@ def validate_clawhub_bundle() -> None:
     if openclaw.get("skillKey") != name:
         raise RuntimeError("metadata.openclaw.skillKey must match name")
     homepage = openclaw.get("homepage")
-    if not homepage or not str(homepage).startswith("https://github.com/CompleteTech-LLC/"):
-        raise RuntimeError("metadata.openclaw.homepage must point to the CompleteTech GitHub repo")
+    if not valid_skill_homepage(homepage, name):
+        raise RuntimeError("metadata.openclaw.homepage must point to this skill's CompleteTech GitHub repo")
     requires = openclaw.get("requires") or {}
     bins = requires.get("bins") or []
     if list(ROOT.glob("*.py")) or list((ROOT / "scripts").glob("*.py")):
