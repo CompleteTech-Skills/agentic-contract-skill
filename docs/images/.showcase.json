@@ -1,5 +1,5 @@
 {
- "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
  "evidence": {
   "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
   "inputs": {
@@ -44,13 +44,13 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "bd718b6b1f1da5cee8cbfaf91e09d7dbbd19ad6ab8625d34d41d3fe41602f510",
+ "fingerprint": "03ab064ce1b40a2acf5b50da18634291befd8a09785b3b42a27ab72acb8e6278",
  "inputs": {
   "description": "Generate branded CompleteTech LLC services agreement PDFs with cover, letterhead, watermark and addressed envelope from approved terms.",
   "icon_sha256": "c72b9196d79aee7518bc756747fb9a5096f585be428e389089c1253a8cf08b71",
   "language": "Python",
   "license": "MIT",
-  "override_sha256": "bfa543754cdf2590fc01afe81c401270f2fa76afd9331b5237176d18ea7b3104",
+  "override_sha256": "e73f5167dd6e63cbb7b50c1fcf1aa832fb20d647d2524e9da07f1c84c1c92ea6",
   "owner": "CompleteTech-Skills",
   "repo": "agentic-contract-skill",
   "topics": [
@@ -70,43 +70,43 @@
  },
  "outputs": {
   "banner.png": {
-   "bytes": 127561,
+   "bytes": 127365,
    "chips": [
     {
      "box": [
       520,
       240.8,
-      170.0,
+      111.2,
       38
      ],
      "kind": "attr",
-     "source": "topics",
-     "text": "Claude · Codex"
+     "source": "override",
+     "text": "Python 3"
     },
     {
      "box": [
-      702.0,
+      643.2,
       240.8,
-      96.1,
+      141.9,
       38
      ],
      "kind": "attr",
-     "source": "meta",
-     "text": "Python"
+     "source": "override",
+     "text": "Runs locally"
     },
     {
      "box": [
-      810.1,
+      797.0,
       240.8,
-      63.6,
+      59.1,
       38
      ],
      "kind": "attr",
-     "source": "license",
-     "text": "MIT"
+     "source": "override",
+     "text": "CLI"
     }
    ],
-   "fingerprint": "bd718b6b1f1da5cee8cbfaf91e09d7dbbd19ad6ab8625d34d41d3fe41602f510",
+   "fingerprint": "03ab064ce1b40a2acf5b50da18634291befd8a09785b3b42a27ab72acb8e6278",
    "icon_source": "repo",
    "px": [
     2560,
@@ -114,13 +114,13 @@
    ],
    "repository_id": 1236029220,
    "scale": 2,
-   "sha256": "018a73b576ab26b6b37237192e6d04a97cf469c208fc565f810027ac320c188b"
+   "sha256": "d798753ed1c6f201d80b68de59f07e2913776bff9a3a4fe7e56b8b8edbd72a31"
   },
   "card.svg": {
-   "bytes": 26043,
-   "fingerprint": "bd718b6b1f1da5cee8cbfaf91e09d7dbbd19ad6ab8625d34d41d3fe41602f510",
+   "bytes": 26233,
+   "fingerprint": "03ab064ce1b40a2acf5b50da18634291befd8a09785b3b42a27ab72acb8e6278",
    "repository_id": 1236029220,
-   "sha256": "9cbc8ba031ee04baa9ce73e76e825c013f98586bfd047123a04faadac24df91f"
+   "sha256": "9bb71431c48ceaf3b0944f0ef3ce7c19ef28fc45aaf76f2932d1a0085a1c33ce"
   }
  },
  "provenance": {
