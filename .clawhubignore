@@ -27,8 +27,11 @@ venv/
 env/
 ENV/
 
+# Exclude environment files, including named variants such as .env.production.
 .env
 .env.*
+
+# These local credential/config files can contain secrets and must stay out of bundles.
 secrets.json
 *_secret.ini
 *_local.ini
